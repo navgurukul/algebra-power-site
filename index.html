@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algebra Power: learn algebra from zero, with your fingers</title>
+  <meta name="description" content="Learn algebra by doing it: 36 topics, from numbers below zero to quadratics, each with its own hands-on game. Free, no ads, works offline.">
+  <meta name="theme-color" content="#F3F8EA">
+  <link rel="icon" href="icon.png">
+  <link rel="canonical" href="https://navgurukul.github.io/algebra-power-site/">
+  <meta property="og:title" content="Algebra Power: learn algebra from zero, with your fingers">
+  <meta property="og:description" content="Learn algebra by doing it: 36 topics, from numbers below zero to quadratics, each with its own hands-on game. Free, no ads, works offline.">
+  <meta property="og:image" content="https://navgurukul.github.io/algebra-power-site/feature.png">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Algebra Power", "operatingSystem": "Android",
+   "applicationCategory": "EducationalApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+   "publisher": {"@type": "Organization", "name": "NavGurukul", "url": "https://www.navgurukul.org/"},
+   "downloadUrl": "https://play.google.com/store/apps/details?id=org.navgurukul.algebra"}
+  </script>
+  <style>
+    /* A static page with no trackers. */
+    @font-face { font-family: "Baloo 2"; src: url(baloo2_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+    :root { --purple: #7E3CBE; --deep: #552685; --lilac: #EDE2F8; --bg: #F3F8EA; --ink: #262626; --muted: #5F5F5F; --sun: #FFB81C; --white: #fff; --edge: #E3E6DC; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--deep); }
+    h1, h2, h3, .big { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; line-height: 1.12; margin: 0; }
+    h1 { font-size: clamp(38px, 5.2vw, 64px); }
+    h2 { font-size: clamp(28px, 3.4vw, 42px); margin-bottom: 12px; }
+    h3 { font-size: 22px; margin-bottom: 6px; }
+    p { margin: 0 0 12px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; }
+    .sub { max-width: 680px; color: var(--muted); }
+    header { padding: 18px 0; }
+    header .wrap { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 800 24px "Baloo 2", system-ui, sans-serif; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    nav { margin-left: auto; display: flex; gap: 24px; font-weight: 600; font-size: 16px; }
+    nav a { text-decoration: none; color: var(--ink); }
+    nav a:hover { color: var(--purple); }
+    .play { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: var(--white); text-decoration: none; border-radius: 14px; padding: 8px 22px 8px 18px; min-height: 60px; }
+    .play:hover { background: #000; }
+    .play svg { width: 26px; height: 26px; flex: none; }
+    .play span { display: flex; flex-direction: column; line-height: 1.1; }
+    .play small { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+    .play b { font: 800 22px "Baloo 2", system-ui, sans-serif; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+    .hero { padding: 28px 0 72px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    .hero em { font-style: normal; color: var(--purple); }
+    .lead { font-size: 20px; max-width: 560px; margin: 18px 0 26px; }
+    .facts { margin: 20px 0 0; color: var(--muted); font-size: 16px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .duo img, .shots img { border-radius: 24px; box-shadow: 0 14px 40px rgba(38, 38, 38, .16); }
+    .duo img:last-child { margin-top: 48px; }
+    .white { background: var(--white); }
+    .try .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .board { background: var(--bg); border: 1px solid var(--edge); border-radius: 28px; padding: 24px; }
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin-top: 26px; }
+    .grid p { font-size: 17px; color: var(--muted); margin: 0; }
+    .topics { columns: 4 200px; column-gap: 32px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .topics li { padding: 5px 0; break-inside: avoid; }
+    .cta { background: var(--purple); color: var(--white); border-radius: 36px; padding: 52px 24px; text-align: center; }
+    .cta p { margin-bottom: 22px; }
+    footer { padding: 8px 0 56px; font-size: 15px; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    @media (max-width: 900px) {
+      .hero .wrap, .try .wrap { grid-template-columns: 1fr; gap: 36px; }
+      .shots { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .duo { max-width: 460px; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 44px 0; }
+      .hero { padding: 12px 0 48px; }
+      .grid { grid-template-columns: 1fr; }
+      .shots { gap: 12px; }
+      .duo img, .shots img { border-radius: 16px; }
+      nav { display: none; }
+      .board { padding: 16px; }
+    }
+    .pick { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 14px; }
+    .pick button { width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--purple); color: var(--white); font: 800 30px/1 "Baloo 2", system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 0 var(--deep); }
+    .pick button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--deep); }
+    .pick output { font-size: 52px; min-width: 110px; text-align: center; color: var(--purple); }
+    .steps { width: 100%; border-collapse: collapse; }
+    .steps td { padding: 9px 4px; border-top: 1px solid var(--edge); }
+    .steps td:last-child { text-align: right; font-weight: 700; }
+    .steps tr:last-child td { font-weight: 800; color: var(--purple); font-size: 22px; }
+    .steps i { font: italic 600 1em Georgia, serif; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">Algebra Power</a>
+    <nav><a href="#try">Try it</a><a href="#inside">Inside the app</a><a href="#topics">Topics</a></nav>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div>
+        <h1>Algebra you can <em>pull, tilt and rewind.</em></h1>
+        <p class="lead">Algebra Power starts from zero. Pull a bell under the sea to feel negative numbers. Tilt a balance until both sides agree. Rewind a film to undo a step.</p>
+        <a class="play" href="https://play.google.com/store/apps/details?id=org.navgurukul.algebra&amp;referrer=utm_source%3Dalgebra-power-site">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8 2.6 2.5-11.3 6.4 8.7-8.9zm0-2.6L6.7 1.8 18 8.2l-2.6 2.5zm3.9-1.7 3 1.7c.9.5.9 1.6 0 2.1l-3 1.7-2.8-2.7 2.8-2.8z"/></svg>
+            <span><small>Get it on</small><b>Google Play</b></span></a>
+        <p class="facts">Free, with no ads and no sign-in. Works without the internet.</p>
+      </div>
+      <div class="duo"><img src="shots/1.webp" width="540" height="960" alt="A diving bell at minus four on a sea wall"><img src="shots/4.webp" width="540" height="960" alt="A patchwork that shows why brackets multiply the way they do"></div>
+    </div></section>
+    <section class="white try" id="try"><div class="wrap">
+      <div><h2>Try to break this trick</h2>
+        <p class="sub">Pick any number and follow the steps. Then pick another, even one below zero. Why does it always end the same way?</p>
+        <p class="sub">The right side shows what happens to <i>any</i> number, called <i>n</i>. That is all algebra is: one line that covers every number at once.</p></div>
+      <div class="board">
+        <div class="pick"><button id="less" aria-label="One less">−</button><output class="big" id="n">7</output><button id="more" aria-label="One more">+</button></div>
+        <table class="steps"><tbody id="steps"></tbody></table></div></div></section>
+    <section id="inside"><div class="wrap">
+      <h2>A game made for every idea</h2>
+      <p class="sub">Each of the 36 topics has its own things to pull, pour, stack or steer, and its own game.</p>
+      <div class="shots"><img src="shots/3.webp" width="540" height="960" alt="Boats to catch, each moving by its own rule" loading=lazy><img src="shots/5.webp" width="540" height="960" alt="A walker who lights up where an inequality is true" loading=lazy><img src="shots/6.webp" width="540" height="960" alt="Lenses that zoom from an atom to a galaxy" loading=lazy><img src="shots/8.webp" width="540" height="960" alt="The Rule Book, with every rule you found" loading=lazy></div>
+    </div></section>
+    <section class="white"><div class="wrap">
+      <h2>It learns how you learn</h2>
+      <div class="grid"><div><h3>Starts with a trick</h3><p>A number trick, not a test or a sign-up.</p></div><div><h3>Skips what you know</h3><p>It finds out what you already know in a few puzzles.</p></div><div><h3>Finds the reason</h3><p>It looks for the reason behind a wrong answer, then shows you something made to clear it up.</p></div><div><h3>Brings ideas back</h3><p>You meet an idea again when it is likely to be fading.</p></div><div><h3>Uses your world</h3><p>Problems come from things you care about: cooking, sport, music, farming, money and more.</p></div><div><h3>Stays on your phone</h3><p>What it learns about you stays there.</p></div></div>
+    </div></section>
+    <section id="topics"><div class="wrap">
+      <h2>From below zero to quadratics and beyond</h2>
+      <p class="sub">Start at the very beginning, or let the app find your place.</p>
+      <ul class="topics"><li>Numbers below zero</li><li>Order of operations</li><li>Fractions</li><li>The equals sign</li><li>Patterns</li><li>Letters and expressions</li><li>Like terms</li><li>Brackets</li><li>One-step and two-step equations</li><li>Letters on both sides</li><li>Word problems</li><li>Formulas</li><li>Inequalities</li><li>Coordinates</li><li>Functions</li><li>Slope</li><li>Straight lines</li><li>Sequences</li><li>Simultaneous equations</li><li>Powers</li><li>Roots</li><li>Multiplying brackets</li><li>Factorising</li><li>Quadratics</li><li>Completing the square</li><li>The quadratic formula</li><li>Exponential growth</li><li>Logarithms</li><li>Algebraic fractions</li><li>Transforming graphs</li></ul>
+    </div></section>
+    <section style="padding-top:0"><div class="wrap"><div class="cta">
+      <h2>Start from zero today</h2>
+      <p>For students in class 6 to 12, and for adults coming back to maths.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=org.navgurukul.algebra&amp;referrer=utm_source%3Dalgebra-power-site">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8 2.6 2.5-11.3 6.4 8.7-8.9zm0-2.6L6.7 1.8 18 8.2l-2.6 2.5zm3.9-1.7 3 1.7c.9.5.9 1.6 0 2.1l-3 1.7-2.8-2.7 2.8-2.8z"/></svg>
+            <span><small>Get it on</small><b>Google Play</b></span></a>
+    </div></div></section>
+  </main>
+  <footer><div class="wrap">
+    <span>Made by <a href="https://www.navgurukul.org/">NavGurukul</a>, a non-profit in India that helps young people learn.</span>
+    <a href="privacy.html">Privacy policy</a><a href="mailto:hi@navgurukul.org">hi@navgurukul.org</a>
+  </div></footer>
+  <script>
+    let n = 7;
+    const say = x => String(x).replace("-", "\u2212");
+    const STEPS = [["Your number", x => x, "<i>n</i>"], ["Add 3", x => x + 3, "<i>n</i> + 3"], ["Double it", x => 2 * (x + 3), "2<i>n</i> + 6"], ["Take away 4", x => 2 * x + 2, "2<i>n</i> + 2"], ["Halve it", x => x + 1, "<i>n</i> + 1"], ["Take away your number", () => 1, "1"]];
+    function show() {
+      document.getElementById("n").textContent = say(n);
+      document.getElementById("steps").innerHTML = STEPS.map(([t, f, a]) => `<tr><td>${t}</td><td>${say(f(n))}</td><td>${a}</td></tr>`).join("");
+    }
+    document.getElementById("less").onclick = () => { n = Math.max(-99, n - 1); show(); };
+    document.getElementById("more").onclick = () => { n = Math.min(99, n + 1); show(); };
+    show();
+  </script>
+</body>
+</html>
