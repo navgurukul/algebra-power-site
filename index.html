@@ -49,7 +49,8 @@
     .play span { display: flex; flex-direction: column; line-height: 1.1; }
     .play small { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
     .play b { font: 800 22px "Baloo 2", system-ui, sans-serif; }
-    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+    .cta :focus-visible { outline-color: var(--sun); }
     .hero { padding: 28px 0 72px; }
     .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
     .hero em { font-style: normal; color: var(--purple); }
@@ -90,9 +91,12 @@
     .pick button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--deep); }
     .pick output { font-size: 52px; min-width: 110px; text-align: center; color: var(--purple); }
     .steps { width: 100%; border-collapse: collapse; }
-    .steps td { padding: 9px 4px; border-top: 1px solid var(--edge); }
-    .steps td:last-child { text-align: right; font-weight: 700; }
-    .steps tr:last-child td { font-weight: 800; color: var(--purple); font-size: 22px; }
+    .steps td, .steps tbody th { padding: 9px 4px; border-top: 1px solid var(--edge); }
+    .steps tbody th { text-align: left; font-weight: 400; }
+    .steps thead th { padding: 0 4px 8px; text-align: left; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .steps thead th:last-child { text-align: right; }
+    .steps td:last-child { white-space: nowrap; text-align: right; font-weight: 700; }
+    .steps tbody tr:last-child > * { font-weight: 800; color: var(--purple); font-size: 22px; }
     .steps i { font: italic 600 1em Georgia, serif; }
   </style>
 </head>
@@ -119,7 +123,7 @@
         <p class="sub">The right side shows what happens to <i>any</i> number, called <i>n</i>. That is all algebra is: one line that covers every number at once.</p></div>
       <div class="board">
         <div class="pick"><button id="less" aria-label="One less">−</button><output class="big" id="n">7</output><button id="more" aria-label="One more">+</button></div>
-        <table class="steps"><tbody id="steps"></tbody></table></div></div></section>
+        <table class="steps"><thead><tr><th scope="col">Step</th><th scope="col">Yours</th><th scope="col">Any number</th></tr></thead><tbody id="steps"></tbody></table></div></div></section>
     <section id="inside"><div class="wrap">
       <h2>A game made for every idea</h2>
       <p class="sub">Each of the 36 topics has its own things to pull, pour, stack or steer, and its own game.</p>
@@ -131,7 +135,7 @@
     </div></section>
     <section id="topics"><div class="wrap">
       <h2>From below zero to quadratics and beyond</h2>
-      <p class="sub">Start at the very beginning, or let the app find your place.</p>
+      <p class="sub">Start at the very beginning, or let the app find your place. These are some of the 36 topics.</p>
       <ul class="topics"><li>Numbers below zero</li><li>Order of operations</li><li>Fractions</li><li>The equals sign</li><li>Patterns</li><li>Letters and expressions</li><li>Like terms</li><li>Brackets</li><li>One-step and two-step equations</li><li>Letters on both sides</li><li>Word problems</li><li>Formulas</li><li>Inequalities</li><li>Coordinates</li><li>Functions</li><li>Slope</li><li>Straight lines</li><li>Sequences</li><li>Simultaneous equations</li><li>Powers</li><li>Roots</li><li>Multiplying brackets</li><li>Factorising</li><li>Quadratics</li><li>Completing the square</li><li>The quadratic formula</li><li>Exponential growth</li><li>Logarithms</li><li>Algebraic fractions</li><li>Transforming graphs</li></ul>
     </div></section>
     <section style="padding-top:0"><div class="wrap"><div class="cta">
@@ -152,7 +156,7 @@
     const STEPS = [["Your number", x => x, "<i>n</i>"], ["Add 3", x => x + 3, "<i>n</i> + 3"], ["Double it", x => 2 * (x + 3), "2<i>n</i> + 6"], ["Take away 4", x => 2 * x + 2, "2<i>n</i> + 2"], ["Halve it", x => x + 1, "<i>n</i> + 1"], ["Take away your number", () => 1, "1"]];
     function show() {
       document.getElementById("n").textContent = say(n);
-      document.getElementById("steps").innerHTML = STEPS.map(([t, f, a]) => `<tr><td>${t}</td><td>${say(f(n))}</td><td>${a}</td></tr>`).join("");
+      document.getElementById("steps").innerHTML = STEPS.map(([t, f, a]) => `<tr><th scope="row">${t}</th><td>${say(f(n))}</td><td>${a}</td></tr>`).join("");
     }
     document.getElementById("less").onclick = () => { n = Math.max(-99, n - 1); show(); };
     document.getElementById("more").onclick = () => { n = Math.min(99, n + 1); show(); };
